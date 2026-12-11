@@ -1,40 +1,24 @@
 # User Stories
-<!--
-A user story describes ONE thing a user wants to do, from their point of view.
-Write 3–5 stories using this format:
 
-As a [type of user], I want to [do something] so that [I get this benefit].
 
-Tips:
-- Give each story an ID (US1, US2...). You'll use these IDs in acceptance-criteria.md.
-- One action per story. If you see "and" in the middle, split it into two stories.
-- The "so that" part is the reason. If you can't think of one, you may not need that feature.
-- Put your most important story first. That's the one you'll build first.
+### Feature: Product Catalog 
+- US1:As an NBSC student, I want to view available IGP products so that I can know what items I can buy.
 
-Example:
-US1: As a customer, I want to see today's menu with prices so that I can decide what to order.
+- US2:As an NBSC student, I want to see product prices so that I can prepare my budget.
 
-US - User Story
--->
+- US3:As an NBSC student, I want to see product photos so that I can know what the items look like.
 
-### Feature: 
-US1:
+### Feature: Search and Filter
+- US1:As an NBSC student, I want to search for a product by name so that I can find it easily.
 
-US2:
+- US2:As an NBSC student, I want to filter products by category so that I can find the type of item I need.
 
-US3:
+- US3:As an NBSC student, I want to check product availability so that I can avoid visiting the IGP office for unavailable items.
 
-### Feature: 
-US1:
+### Feature: Order Request
+- US1:As an NBSC student, I want to submit an order request so that I can request the product I need.
 
-US2:
+- US2:As an NBSC student, I want to choose my preferred size so that I can request the correct size.
 
-US3:
-
-### Feature:
-US1:
-
-US2:
-
-US3:
+- US3:As an NBSC student, I want to view my request history so that I can check my previous requests.
 

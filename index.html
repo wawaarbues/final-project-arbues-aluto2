@@ -1,11 +1,624 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App Name</title>
+    <meta name="description" content="NBSC IGP Online Checker - Check school merchandise availability, sizes, and prices.">
+    <title>NBSC IGP Online Checker</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+
+    <!-- ================= LOGIN PAGE ================= -->
+
+    <section id="loginPage" class="login-page">
+
+        <div class="login-container">
+
+            <div class="login-logo">
+                <img src="images/logo.png" alt="NBSC Logo"
+                     onerror="this.style.display='none'">
+            </div>
+
+
+            <p class="login-description">
+                <h1>NBSC IGP Online Tracker</h1>
+                Welcome to the NBSC Income Generation Project
+                Online Merchandise Checker.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input
+                        type="text"
+                        id="studentId"
+                        placeholder="Enter your Student ID"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <p id="loginError" class="error-message"></p>
+
+                <button type="submit" class="btn primary-btn login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="demo-account">
+                <strong>Demo Account</strong>
+                <p>Student ID: 2026001</p>
+                <p>Password: student123</p>
+            </div>
+
+            <p class="login-footer">
+                Northern Bukidnon State College
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MAIN WEBSITE ================= -->
+
+    <div id="mainWebsite" class="hidden">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div class="header-container">
+
+                <div class="brand">
+
+                    <img src="images/logo.png" alt="NBSC Logo"
+                         onerror="this.style.display='none'">
+
+                    <div>
+                        <h2>NBSC IGP</h2>
+                        <span>Online Checker</span>
+                    </div>
+
+                </div>
+
+                <button id="menuToggle" class="menu-toggle"
+                        type="button" aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <nav id="navigation" class="navigation">
+
+                    <button class="nav-link active"
+                            data-page="dashboard" type="button">
+                        Dashboard
+                    </button>
+
+                    <button class="nav-link"
+                            data-page="products" type="button">
+                        Products
+                    </button>
+
+                    <button class="nav-link"
+                            data-page="order" type="button">
+                        Order Request
+                    </button>
+
+                    <button class="nav-link"
+                            data-page="history" type="button">
+                        My Requests
+                    </button>
+
+                </nav>
+
+                <div class="user-section">
+
+                    <span id="studentName">Student</span>
+
+                    <button id="logoutBtn"
+                            class="btn logout-btn" type="button">
+                        Logout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <main class="main-container">
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section id="dashboard" class="page-section">
+
+                <div class="welcome-banner">
+
+                    <div>
+                        <span class="eyebrow">NORTHERN BUKIDNON STATE COLLEGE</span>
+                        <h1>Welcome to NBSC IGP!</h1>
+
+                        <p>
+                            Check the availability, sizes, and prices
+                            of your school merchandise before visiting
+                            the IGP office.
+                        </p>
+
+                        <button class="btn white-btn"
+                                data-go="products" type="button">
+                            Browse Merchandise →
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="section-heading">
+                    <h2>Merchandise Overview</h2>
+                    <p>Current sample catalog information</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div>
+                            <p>Total Products</p>
+                            <h2 id="totalProducts">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div>
+                            <p>Available Products</p>
+                            <h2 id="availableProducts">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">❌</div>
+                        <div>
+                            <p>Out of Stock</p>
+                            <h2 id="outProducts">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div>
+                            <p>My Requests</p>
+                            <h2 id="myRequests">0</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURED PRODUCTS -->
+
+                <div class="section-heading section-heading-row">
+
+                    <div>
+                        <h2>Available Merchandise</h2>
+                        <p>Check out our available school items.</p>
+                    </div>
+
+                    <button class="btn outline-btn"
+                            data-go="products" type="button">
+                        View All
+                    </button>
+
+                </div>
+
+                <div id="featuredProducts" class="product-grid"></div>
+
+
+                <div class="info-banner">
+                    <h3>Save Time Before Visiting the IGP Office!</h3>
+                    <p>
+                        Check merchandise availability online and
+                        submit your inquiry or order request.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- ================= PRODUCTS PAGE ================= -->
+
+            <section id="products" class="page-section hidden">
+
+                <div class="page-title">
+                    <span class="eyebrow">IGP MERCHANDISE</span>
+                    <h1>Product Catalog</h1>
+                    <p>
+                        Browse school merchandise and check
+                        availability, sizes, and prices.
+                    </p>
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="filter-container">
+
+                    <div class="search-box">
+                        <span>🔍</span>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search merchandise..."
+                        >
+                    </div>
+
+                    <div class="filter-grid">
+
+                        <div class="form-group">
+                            <label for="categoryFilter">Category</label>
+                            <select id="categoryFilter">
+                                <option value="All">All Categories</option>
+                                <option value="Uniform">Uniform</option>
+                                <option value="PE Uniform">PE Uniform</option>
+                                <option value="Jacket">Jacket</option>
+                                <option value="NSTP">NSTP</option>
+                                <option value="Accessories">Accessories</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="genderFilter">Gender</label>
+                            <select id="genderFilter">
+                                <option value="All">All Genders</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Unisex">Unisex</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sizeFilter">Size</label>
+                            <select id="sizeFilter">
+                                <option value="All">All Sizes</option>
+                                <option value="XS">XS</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                                <option value="XXL">XXL</option>
+                                <option value="One Size">One Size</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="availabilityFilter">Availability</label>
+                            <select id="availabilityFilter">
+                                <option value="All">All Status</option>
+                                <option value="Available">Available</option>
+                                <option value="Out of Stock">Out of Stock</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="catalog-heading">
+                    <h2>All Merchandise</h2>
+                    <span id="productCount">0 merchandise item(s) found</span>
+                </div>
+
+                <div id="productContainer" class="product-grid"></div>
+
+            </section>
+
+
+            <!-- ================= ORDER REQUEST PAGE ================= -->
+
+            <section id="order" class="page-section hidden">
+
+                <div class="page-title">
+                    <span class="eyebrow">ONLINE REQUEST</span>
+                    <h1>Order / Inquiry Request</h1>
+                    <p>
+                        Complete the form below to submit your
+                        merchandise request.
+                    </p>
+                </div>
+
+
+                <div class="order-layout">
+
+                    <div class="order-information">
+
+                        <h2>Before You Submit</h2>
+
+                        <p>
+                            Please make sure that all the information
+                            you provide is correct.
+                        </p>
+
+                        <ul>
+                            <li>Enter your complete name.</li>
+                            <li>Use your correct Student ID.</li>
+                            <li>Provide an active contact number.</li>
+                            <li>Select your preferred item and size.</li>
+                            <li>Check the quantity before submitting.</li>
+                        </ul>
+
+                        <div class="notice">
+                            <strong>Reminder</strong>
+                            <p>
+                                This is a front-end prototype.
+                                Submissions are saved locally in
+                                your browser and are not automatically
+                                sent to the IGP office.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-card">
+
+                        <form id="orderForm">
+
+                            <h2>Student Information</h2>
+
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    placeholder="Enter your full name"
+                                    minlength="2"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="orderStudentId">Student ID *</label>
+                                <input
+                                    type="text"
+                                    id="orderStudentId"
+                                    placeholder="Enter Student ID"
+                                    required
+                                    readonly
+                                >
+                            </div>
+
+                            <div class="form-row">
+
+                                <div class="form-group">
+                                    <label for="contact">Contact Number *</label>
+                                    <input
+                                        type="tel"
+                                        id="contact"
+                                        placeholder="09XXXXXXXXX"
+                                        pattern="09[0-9]{9}"
+                                        maxlength="11"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        placeholder="example@email.com"
+                                        required
+                                    >
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-divider"></div>
+
+                            <h2>Merchandise Information</h2>
+
+                            <div class="form-group">
+                                <label for="requestType">Request Type *</label>
+                                <select id="requestType" required>
+                                    <option value="">Select request type</option>
+                                    <option value="Order Request">Order Request</option>
+                                    <option value="Availability Inquiry">Availability Inquiry</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="itemName">Merchandise Name *</label>
+                                <select id="itemName" required>
+                                    <option value="">Select merchandise</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+
+                                <div class="form-group">
+                                    <label for="preferredGender">Gender *</label>
+                                    <select id="preferredGender" required>
+                                        <option value="">Select gender</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="preferredSize">Preferred Size *</label>
+                                    <select id="preferredSize" required>
+                                        <option value="">Select size</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label for="quantity">Quantity *</label>
+                                <input
+                                    type="number"
+                                    id="quantity"
+                                    min="1"
+                                    max="20"
+                                    value="1"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Additional Message</label>
+                                <textarea
+                                    id="message"
+                                    rows="4"
+                                    placeholder="Enter additional information..."
+                                ></textarea>
+                            </div>
+
+                            <p id="orderError" class="error-message"></p>
+
+                            <button type="submit"
+                                    class="btn primary-btn submit-btn">
+                                Submit Request
+                            </button>
+
+                        </form>
+
+
+                        <div id="orderSuccess" class="hidden"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= REQUEST HISTORY ================= -->
+
+            <section id="history" class="page-section hidden">
+
+                <div class="page-title">
+                    <span class="eyebrow">STUDENT RECORDS</span>
+                    <h1>My Requests</h1>
+                    <p>
+                        View the merchandise inquiries and requests
+                        you have submitted.
+                    </p>
+                </div>
+
+
+                <div class="table-card">
+
+                    <div class="table-heading">
+                        <h2>Request History</h2>
+                        <span class="status pending">Pending Requests</span>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Reference No.</th>
+                                    <th>Item Name</th>
+                                    <th>Gender</th>
+                                    <th>Size</th>
+                                    <th>Quantity</th>
+                                    <th>Request Type</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="historyTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="emptyHistory" class="empty-state">
+                        <div>📝</div>
+                        <h2>No Requests Yet</h2>
+                        <p>
+                            You have not submitted any requests.
+                        </p>
+
+                        <button class="btn primary-btn"
+                                data-go="order" type="button">
+                            Submit a Request
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="footer">
+
+            <div class="footer-content">
+
+                <div>
+                    <h3>NBSC IGP Online Checker</h3>
+                    <p>
+                        Northern Bukidnon State College
+                    </p>
+                </div>
+
+                <p>
+                    © 2026 NBSC IGP Online Checker.
+                    Front-End Prototype.
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- ================= PRODUCT MODAL ================= -->
+
+    <div id="productModal" class="modal">
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="modal-close"
+                    type="button" aria-label="Close">
+                &times;
+            </button>
+
+            <div id="modalDetails"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
 </body>
 </html>
