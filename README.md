@@ -1,5 +1,6 @@
-# [App Name]
-About: NBSC IGP Online Checker is a front-end web application prototype designed to allow NBSC students to remotely check the availability, sizes, and prices of school merchandise before visiting the physical Income Generation Project (IGP) office 
+NBSC IGP Online Tracker
+
+About: NBSC IGP Online Tracker is a front-end web application prototype designed to allow NBSC students to remotely check the availability, sizes, and prices of school merchandise before visiting the physical Income Generation Project (IGP) office 
 
 
 ## Problem
@@ -37,4 +38,4 @@ David Jefferson Arbues - Developer
 Ryan Jade Aluto
 
 ## Live Link
-<!-- Add your GitHub Pages link once deployed. -->
+https://wawaarbues.github.io/final-project-arbues-aluto2/
